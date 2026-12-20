@@ -1,11 +1,6 @@
 package org.mxnik.forcechess.ChessLogic.Pieces;
 
 import org.mxnik.forcechess.ChessLogic.Board.Board;
-import org.mxnik.forcechess.ChessLogic.Moves.MoveList;
-
-import static org.mxnik.forcechess.ChessLogic.Board.BoardHelper.*;
-import static org.mxnik.forcechess.ChessLogic.Moves.MoveOffsets.*;
-import static org.mxnik.forcechess.ChessLogic.Moves.MoveOffsets.DOWN;
 
 public class Queen extends Piece {
     public final static int dirCount = 8;
@@ -22,17 +17,11 @@ public class Queen extends Piece {
     }
 
     public Queen(boolean color, boolean hasMoved) {
-        super(PieceTypes.QUEEN, color, hasMoved);
+        super(PieceTypes.QUEEN, PieceTypes.QUEEN, color, hasMoved, PieceMoves.QUEEN_GET_MOVES, PieceMoves.QUEEN_IS_VALID);
     }
 
-    @Override
-    boolean isValidMove(int from, int to) {
-        if(!isInside(to)) return false;
-
-        int r = rowDiff(from, to);
-        int c = colDiff(from, to);
-
-        return r == c || r == 0 || c == 0;
+    public Queen(boolean color, boolean hasMoved, PieceMoves.MoveValidator isValidMove, PieceMoves.MoveGenerator getMoves, PieceTypes displayType) {
+        super(PieceTypes.QUEEN, displayType, color, hasMoved, getMoves, isValidMove);
     }
 
 
@@ -44,60 +33,5 @@ public class Queen extends Piece {
     @Override
     int[] getMoveSet() {
         return moveSet;
-    }
-
-    @Override
-    public void getMoves(int pos, MoveList moveList) {
-        // code shaut hässlich aus ist aber nicht so uneffizient.
-        // läuft immer noch O(N)
-        moveList.startPiece();
-
-        int dLeft = distanceLeftB(pos);
-        int dTop = distanceTopB(pos);
-        int dRight = distanceRightB(pos);
-        int dBott = distanceBottomB(pos);
-
-
-        moveList.startDirection();
-        for (int i = 1; i <= dLeft; i++) {
-            moveList.addMove(pos + i * LEFT.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= (Board.sideLen - dLeft) - 1; i++) {
-            moveList.addMove(pos + i * RIGHT.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= dTop; i++) {
-            moveList.addMove(pos + i * UP.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= (Board.sideLen - dTop) - 1 ; i++) {
-            moveList.addMove(pos + i * DOWN.offset);
-        }
-
-        // lönge der Diagonale ist das minimum zwischen den seiten
-
-        moveList.startDirection();
-        for (int i = 1; i <= Math.min(dLeft, dTop); i++) {
-            moveList.addMove(pos + i * UP_L.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= (Math.min(dRight, dTop)); i++) {
-            moveList.addMove(pos + i * UP_R.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= Math.min(dBott, dRight); i++) {
-            moveList.addMove(pos + i * DOWN_R.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= Math.min(dBott, dLeft); i++) {
-            moveList.addMove(pos + i * DOWN_L.offset);
-        }
     }
 }

@@ -1,4 +1,5 @@
 package org.mxnik.forcechess.ChessLogic.Board;
+import org.apache.commons.lang3.ArrayUtils;
 import org.mxnik.forcechess.ChessLogic.Moves.MoveList;
 import org.mxnik.forcechess.ChessLogic.Moves.MoveOffsets;
 import org.mxnik.forcechess.ChessLogic.Moves.UndoMovePacket;
@@ -11,6 +12,10 @@ import org.mxnik.forcechess.General.DiversePair;
 import org.mxnik.forcechess.Moves.MovePacket;
 import org.mxnik.forcechess.Moves.MoveType;
 import org.mxnik.forcechess.ChessLogic.Pieces.Piece;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import static org.mxnik.forcechess.ChessLogic.Board.BoardHelper.getCol;
 import static org.mxnik.forcechess.ChessLogic.Board.BoardHelper.getRow;
@@ -39,6 +44,48 @@ public class Board {
     int fiftyMove;
     int maxMoves = 0;
     CastleRights castleRights;
+    private boolean shuffleMode = false;
+
+    public boolean isShuffleMode() {
+        return shuffleMode;
+    }
+
+    public void setShuffleMode(boolean shuffleMode) {
+        this.shuffleMode = shuffleMode;
+    }
+
+    public void shufflePieceTypes(boolean color) {
+        List<Integer> indices = new ArrayList<>();
+        List<PieceTypes> types = new ArrayList<>();
+
+        for (int i = 0; i < board.length; i++) {
+            Piece p = board[i];
+            if (p == EmptyPiece.EMPTY_PIECE || p == IllegalPiece.ILLEGAL_PIECE) {
+                continue;
+            }
+            if (p.getColor() == color && p.getType() != PieceTypes.KING) {
+                indices.add(i);
+                types.add(p.getType());
+            }
+        }
+
+        if (types.size() <= 1) {
+            return;
+        }
+
+        Collections.shuffle(types);
+
+        for (int j = 0; j < indices.size(); j++) {
+            int idx = indices.get(j);
+            Piece original = board[idx];
+            board[idx] = Piece.createStandardPiece(
+                    types.get(j),
+                    original.getDisplayType(),
+                    original.getColor(),
+                    original.isHasMoved()
+            );
+        }
+    }
 
 
     /**
@@ -264,6 +311,15 @@ public class Board {
         }
 
 
+    }
+
+    public boolean isKingAlive(boolean color) {
+        int pos = color ? kingWPos : kingBPos;
+        if (pos < 0 || pos >= board.length) {
+            return false;
+        }
+        Piece p = board[pos];
+        return p != EmptyPiece.EMPTY_PIECE && p.getType() == PieceTypes.KING && p.getColor() == color;
     }
 
     public UndoMovePacket move(MovePacket packet) throws CloneNotSupportedException {

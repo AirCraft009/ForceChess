@@ -1,13 +1,6 @@
 package org.mxnik.forcechess.ChessLogic.Pieces;
 
 import org.mxnik.forcechess.ChessLogic.Board.Board;
-import org.mxnik.forcechess.ChessLogic.Moves.MoveList;
-
-import static org.mxnik.forcechess.ChessLogic.Board.BoardHelper.*;
-
-import java.lang.Math;
-
-import static org.mxnik.forcechess.ChessLogic.Moves.MoveOffsets.*;
 
 public class Bishop extends Piece {
     public final static int dirCount = 4;
@@ -23,8 +16,12 @@ public class Bishop extends Piece {
         }
     }
 
-    public Bishop( boolean color, boolean hasMoved) {
-        super(PieceTypes.BISHOP, color, hasMoved);
+    public Bishop(boolean color, boolean hasMoved) {
+        super(PieceTypes.BISHOP, PieceTypes.BISHOP, color, hasMoved, PieceMoves.BISHOP_GET_MOVES, PieceMoves.BISHOP_IS_VALID);
+    }
+
+    public Bishop(boolean color, boolean hasMoved, PieceMoves.MoveValidator isValidMove, PieceMoves.MoveGenerator getMoves, PieceTypes displayType) {
+        super(PieceTypes.BISHOP, displayType, color, hasMoved, getMoves, isValidMove);
     }
 
 
@@ -36,46 +33,5 @@ public class Bishop extends Piece {
     @Override
     int[] getMoveSet() {
         return moveSet;
-    }
-
-    @Override
-    public void getMoves(int pos, MoveList moveList) {
-        // code shaut hässlich aus ist aber nicht so uneffizient.
-        // läuft immer noch O(N)
-        moveList.startPiece();
-
-        int dLeft = distanceLeftB(pos);
-        int dTop = distanceTopB(pos);
-        int dRight = distanceRightB(pos);
-        int dBott = distanceBottomB(pos);
-
-        // lönge der Diagonale ist das minimum zwischen den seiten
-
-        moveList.startDirection();
-        for (int i = 1; i <= Math.min(dLeft, dTop); i++) {
-            moveList.addMove(pos + i * UP_L.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= (Math.min(dRight, dTop)); i++) {
-            moveList.addMove(pos + i * UP_R.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= Math.min(dBott, dRight); i++) {
-            moveList.addMove(pos + i * DOWN_R.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= Math.min(dBott, dLeft); i++) {
-            moveList.addMove(pos + i * DOWN_L.offset);
-        }
-    }
-
-    public boolean isValidMove(int from, int to){
-        if(!isInside(to)) return false;
-
-        return getRow(from) == getRow(to)
-                || getCol(from) == getCol(to);
     }
 }

@@ -1,10 +1,6 @@
 package org.mxnik.forcechess.ChessLogic.Pieces;
 
 import org.mxnik.forcechess.ChessLogic.Board.Board;
-import org.mxnik.forcechess.ChessLogic.Moves.MoveList;
-
-import static org.mxnik.forcechess.ChessLogic.Moves.MoveOffsets.*;
-import static org.mxnik.forcechess.ChessLogic.Board.BoardHelper.*;
 
 public class Rook extends Piece {
     public final static int dirCount = 4;
@@ -21,7 +17,11 @@ public class Rook extends Piece {
     }
 
     public Rook(boolean color, boolean hasMoved) {
-        super(PieceTypes.ROOK, color, hasMoved);
+        super(PieceTypes.ROOK, PieceTypes.ROOK, color, hasMoved, PieceMoves.ROOK_GET_MOVES, PieceMoves.ROOK_IS_VALID);
+    }
+
+    public Rook(boolean color, boolean hasMoved, PieceMoves.MoveValidator isValidMove, PieceMoves.MoveGenerator getMoves, PieceTypes displayType) {
+        super(PieceTypes.ROOK, displayType, color, hasMoved, getMoves, isValidMove);
     }
 
 
@@ -33,56 +33,5 @@ public class Rook extends Piece {
     @Override
     public int getMaxDir() {
         return dirCount;
-    }
-
-
-    /**
-     * get Moves für den Turm.
-     * Gibt alle möglichen Züge zurück, ohne ander Schachfiguren zu beachten.
-     * Moves werden nur durch die Boardgrenzen eingeschränkt
-     * @param pos die jetzige position des Turms
-     */
-    @Override
-    public void getMoves(int pos, MoveList moveList) {
-        // code schaut hässlich aus, ist aber nicht so ineffizient.
-        // läuft immer noch O(N)
-        moveList.startPiece();
-
-        int dLeft = distanceLeftB(pos);
-        int dTop = distanceTopB(pos);
-
-        moveList.startDirection();
-        for (int i = 1; i <= dLeft; i++) {
-            moveList.addMove(pos + i * LEFT.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= (Board.sideLen - dLeft) - 1; i++) {
-            moveList.addMove(pos + i * RIGHT.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= dTop; i++) {
-            moveList.addMove(pos + i * UP.offset);
-        }
-
-        moveList.startDirection();
-        for (int i = 1; i <= (Board.sideLen - dTop) - 1 ; i++) {
-            moveList.addMove(pos + i * DOWN.offset);
-        }
-    }
-
-
-    /**
-     * is der Zug valide für einen Turm
-     * @param from startpos
-     * @param to endpos
-     * @return ob der Zug sich in derselben Reihe oder Spalte aufenthält
-     */
-    public boolean isValidMove(int from, int to){
-        if(!isInside(to)) return false;
-
-        return getRow(from) == getRow(to)
-                || getCol(from) == getCol(to);
     }
 }

@@ -17,6 +17,18 @@ public enum PieceTypes {
         this.value = val;
     }
 
+    public static PieceTypes toPiece(int value){
+        return switch (value){
+            case 1 -> PAWN;
+            case 2 -> KNIGHT;
+            case 3 -> BISHOP;
+            case 4 -> ROOK;
+            case 5 -> QUEEN;
+            case 6 -> KING;
+            default -> throw new IllegalStateException("Unexpected value: " + value);
+        };
+    }
+
 }
 
 

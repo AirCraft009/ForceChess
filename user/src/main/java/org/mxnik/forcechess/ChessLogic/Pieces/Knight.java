@@ -1,7 +1,6 @@
 package org.mxnik.forcechess.ChessLogic.Pieces;
 
 import static org.mxnik.forcechess.ChessLogic.Moves.MoveOffsets.*;
-import static org.mxnik.forcechess.ChessLogic.Board.BoardHelper.*;
 
 public class Knight extends Piece {
     public final static int dirCount = 8;
@@ -27,21 +26,15 @@ public class Knight extends Piece {
     }
 
     @Override
-    public boolean isValidMove(int from, int to){
-        if(!isInside(to)) return false;
-
-        int r = rowDiff(from, to);
-        int c = colDiff(from, to);
-
-        return (r == 2 && c == 1) || (r == 1 && c == 2);
-    }
-
-    @Override
     int[] getMoveSet() {
         return moveSet;
     }
 
     public Knight(boolean color, boolean hasMoved) {
-        super(PieceTypes.KNIGHT, color, hasMoved);
+        super(PieceTypes.KNIGHT, PieceTypes.KNIGHT, color, hasMoved, PieceMoves.KNIGHT_GET_MOVES, PieceMoves.KNIGHT_IS_VALID);
+    }
+
+    public Knight(boolean color, boolean hasMoved, PieceMoves.MoveValidator isValidMove, PieceMoves.MoveGenerator getMoves, PieceTypes displayType) {
+        super(PieceTypes.KNIGHT, displayType, color, hasMoved, getMoves, isValidMove);
     }
 }

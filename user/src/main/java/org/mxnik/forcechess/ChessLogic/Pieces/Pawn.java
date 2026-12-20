@@ -5,14 +5,13 @@ import org.mxnik.forcechess.ChessLogic.Moves.MoveList;
 
 import java.util.Arrays;
 
-import static org.mxnik.forcechess.ChessLogic.Board.BoardHelper.*;
 import static org.mxnik.forcechess.ChessLogic.Moves.MoveOffsets.*;
 
 public class Pawn extends Piece {
     // can turn into a Queen so this is the max
     public final static int dirCount = 9;
     private static final int[] moveSet = new int[4];
-    private static final int[] captureMoves = new int[2];
+    static final int[] captureMoves = new int[2];
     static {
         refreshMoveSet();
     }
@@ -28,7 +27,11 @@ public class Pawn extends Piece {
     }
 
     public Pawn(boolean color, boolean hasMoved) {
-        super(PieceTypes.PAWN, color, hasMoved);
+        super(PieceTypes.PAWN, PieceTypes.PAWN, color, hasMoved, PieceMoves.PAWN_GET_MOVES, PieceMoves.PAWN_IS_VALID);
+    }
+
+    public Pawn(boolean color, boolean hasMoved, PieceMoves.MoveValidator isValidMove, PieceMoves.MoveGenerator getMoves, PieceTypes displayType) {
+        super(PieceTypes.PAWN, displayType, color, hasMoved, getMoves, isValidMove);
     }
 
     @Override
@@ -40,58 +43,6 @@ public class Pawn extends Piece {
     @Override
     public int getMaxDir() {
         return dirCount;
-    }
-
-    @Override
-    public boolean isValidMove(int from, int to){
-        if(!isInside(to)) return false;
-
-        int dir = color ? 1 : -1;
-
-        int rowFrom = getRow(from);
-        int rowTo = getRow(to);
-
-        int colFrom = getCol(from);
-        int colTo = getCol(to);
-
-        int rowDiff = rowTo - rowFrom;
-        int colDiff = Math.abs(colTo - colFrom);
-
-        // forward move
-        if(colDiff == 0 && rowDiff == dir)
-            return true;
-
-        // capture move
-        if(colDiff == 1 && rowDiff == dir)
-            return true;
-
-        return !hasMoved && colDiff == 0 && rowDiff == dir * 2;
-    }
-
-    @Override
-    public void getMoves(int pos, MoveList moveList){
-        moveList.startPiece();
-
-        moveList.startDirection();
-        int target = pos + UP.offset * ((color)? 1 : -1);
-        if (isValidMove(pos, target)) {
-            moveList.addMoves(target);
-        }
-
-        target = pos + UP.offset * 2 * ((color)? 1 : -1);
-        if (!hasMoved && getRow(pos) == (color? 1: Board.sideLen-2) && isValidMove(pos, target)) {
-            moveList.addMoves(target);
-        }
-
-        for (int moveOffset : captureMoves) {
-            target = pos + moveOffset * ((color)? 1 : -1);
-            if (!isValidMove(pos, target)) {
-                continue;
-            }
-
-            moveList.startDirection();
-            moveList.addMove(target);
-        }
     }
 
     @Override

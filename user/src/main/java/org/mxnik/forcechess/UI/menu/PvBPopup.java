@@ -63,7 +63,7 @@ public class PvBPopup extends MenuPopup {
         grid.add(black, 2, 2);
         Constants.defaultStyleRadioButton(black, dummyScene, false);
 
-        Label playDepthText = new Label("Play Depth: " + BatchChessBot.BATCH_SIZE);
+        Label playDepthText = new Label("Play Depth: " + BatchChessBot.BATCH_SIZE +  "  ");
         Constants.defaultStyleLabel(playDepthText, dummyScene);
         grid.add(playDepthText, 0, 3);
         Slider playDepthS = new Slider(BatchChessBot.BATCH_SIZE, BatchChessBot.BATCH_SIZE*64, BatchChessBot.BATCH_SIZE);
@@ -78,14 +78,16 @@ public class PvBPopup extends MenuPopup {
         grid.add(playDepthS, 1, 3);
         Constants.defaultStyleSlider(playDepthS, dummyScene);
 
+
+
         Button cancel = getButton("Cancel");
         cancel.setOnAction(e -> close());
         Constants.defaultStyleButton(cancel, dummyScene, false);
-        grid.add(cancel, 0, 4);
+        grid.add(cancel, 0, 5);
 
         Button contButton = getContButton(primaryStage, board, bots, white, playDepthS);
         Constants.defaultStyleButton(contButton, dummyScene, false);
-        grid.add(contButton, 1, 4);
+        grid.add(contButton, 1, 5);
 
         Scene scene = new Scene(grid);
         setScene(scene);

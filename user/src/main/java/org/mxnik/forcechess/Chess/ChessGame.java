@@ -99,7 +99,11 @@ public final class ChessGame implements Runnable{
                 lastMoveFrom = packet.from();
                 lastMoveTo = packet.to();
 
+                boolean movedColor = board.getTurn();
                 board.move(packet);
+                if (board.isShuffleMode()) {
+                    board.shufflePieceTypes(movedColor);
+                }
                 response.update();
             } catch (CloneNotSupportedException e) {
                 throw new RuntimeException(e);

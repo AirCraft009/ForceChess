@@ -4,12 +4,11 @@ public final class IllegalPiece extends Piece {
     public static final IllegalPiece ILLEGAL_PIECE = new IllegalPiece();
 
     public IllegalPiece() {
-        super(PieceTypes.ILLEGAL, true);
+        super(PieceTypes.ILLEGAL, PieceTypes.ILLEGAL, true, PieceMoves.ILLEGAL_GET_MOVES, PieceMoves.ILLEGAL_IS_VALID);
     }
 
-    @Override
-    boolean isValidMove(int from, int to) {
-        return false;
+    public IllegalPiece(PieceMoves.MoveValidator isValidMove, PieceMoves.MoveGenerator getMoves, PieceTypes displayType) {
+        super(PieceTypes.ILLEGAL, displayType, true, getMoves, isValidMove);
     }
 
     @Override

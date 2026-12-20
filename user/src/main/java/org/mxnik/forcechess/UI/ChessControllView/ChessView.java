@@ -46,7 +46,7 @@ public class ChessView {
     private Group interactionLayer = new Group();
     Group menuLayer = new Group();//TODO Rename?
     int defaultFontSize = 13;
-    Button saveB, quitB, undoB, resignB;
+    Button saveB, quitB, undoB, resignB, shuffleB;
     Alert menuAler = new Alert(Alert.AlertType.NONE);
     Button exit, newGame;
     ChessData currentGame;
@@ -353,6 +353,13 @@ public class ChessView {
                 constants.BlockS,
                 (double) constants.BlockS /2);
 
+        String shuffleText = (controller != null && controller.isShuffleMode()) ? "Shuffle: ON" : "Shuffle: OFF";
+        shuffleB = createMenuLayerButton(shuffleText,
+                (double) constants.WidthStart / 4,
+                constants.MIDDLE_Y - constants.BlockS * 0.5,
+                constants.BlockS * 1.4,
+                (double) constants.BlockS / 2);
+
         quitB = createMenuLayerButton("Quit",
                 (double) constants.WidthStart / 4,
                 constants.MIDDLE_Y + constants.BlockS * .5,
@@ -409,7 +416,7 @@ public class ChessView {
 
 
         int colorOffset = (p.getColor()?0:1);
-        return switch (p.getType()){
+        return switch (p.getDisplayType()){
             case PAWN -> new ImageView(images[colorOffset]);
             case KNIGHT -> new ImageView(images[2+colorOffset]);
             case BISHOP -> new ImageView(images[4+colorOffset]);
@@ -497,6 +504,7 @@ public class ChessView {
             case FiftyMove -> new Label("Tie: No Progress");
             case Resignation -> new Label("Resignation: " + ((board.getTurn())?"black":"white") + " won!");
             case Material -> new Label("Tie: Not enough Material");
+            case KingCaptured -> new Label("King Captured: " + ((board.getTurn())?"black":"white") + " won!");
         };
         reason.setFont(Font.font(null, FontWeight.BOLD, null, defaultFontSize*3));
         reason.setTextFill(Color.WHITE);

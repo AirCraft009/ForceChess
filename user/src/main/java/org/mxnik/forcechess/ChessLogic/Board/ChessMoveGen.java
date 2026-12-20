@@ -12,6 +12,9 @@ import java.util.Arrays;
 public class ChessMoveGen {
     public static DiversePair<int[][], GameState> getMovesFromPosition(Board board) throws CloneNotSupportedException {
         int[][] legalMoves = getPseudoMovesFromPosition(board);
+        if (board.isShuffleMode()) {
+            return new DiversePair<>(legalMoves, checkShuffledGameState(board, legalMoves));
+        }
         return new DiversePair<>(legalMoves, checkChess(board, legalMoves));
     }
 
@@ -104,7 +107,7 @@ public class ChessMoveGen {
                             }
 
                             for (int k = i+dir; k != cornerPos; k += dir) {
-                                if (cBoard.board[k] != EmptyPiece.EMPTY_PIECE || cBoard.isChecked(k,cBoard.board[i].getColor())) {
+                                if (cBoard.board[k] != EmptyPiece.EMPTY_PIECE || (!cBoard.isShuffleMode() && cBoard.isChecked(k, cBoard.board[i].getColor()))) {
                                     break moveLoop;
                                 }
                             }
@@ -180,6 +183,26 @@ public class ChessMoveGen {
         //System.out.println(cBoard.toStringBoard());
 
         return checkCheckmate(cBoard, hasMoves);
+    }
+
+    private static GameState checkShuffledGameState(Board cBoard, int[][] pseudoLegalMoves) {
+        if (!cBoard.isKingAlive(true) || !cBoard.isKingAlive(false)) {
+            return GameState.KingCaptured;
+        }
+        if (cBoard.fiftyMove >= 100) {
+            return GameState.FiftyMove;
+        }
+
+        boolean hasMove = false;
+        for (int i = 0; i < pseudoLegalMoves.length; i++) {
+            if (cBoard.board[i] != EmptyPiece.EMPTY_PIECE
+                    && cBoard.board[i].getColor() == cBoard.getTurn()
+                    && pseudoLegalMoves[i].length > 0) {
+                hasMove = true;
+                break;
+            }
+        }
+        return hasMove ? GameState.Continue : GameState.StaleMate;
     }
 
     private static GameState checkCheckmate(Board cBoard, boolean hasMove) {

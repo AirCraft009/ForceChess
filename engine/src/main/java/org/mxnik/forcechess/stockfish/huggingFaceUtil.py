@@ -194,7 +194,7 @@ def main():
         snapshot_download(
             repo_id="prdev/chessbench-full-policy-value",
             repo_type="dataset",
-            allow_patterns=["train-***0-of-01024.msgpack.zst"],
+            allow_patterns=["train-0000-of-01024.msgpack.zst"],
             local_dir="./data",
             token=api_key
         )

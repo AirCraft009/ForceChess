@@ -291,7 +291,7 @@ public abstract class ChessBot implements Player {
         z = switch (g){
             case Continue -> 0.0F;
             case StaleMate -> -0.5F;
-            case CheckMate -> 1;
+            case CheckMate, KingCaptured -> 1;
             case FiftyMove -> -0.8F;
             case Material -> 0.0F;
             case Resignation -> 0.0F;

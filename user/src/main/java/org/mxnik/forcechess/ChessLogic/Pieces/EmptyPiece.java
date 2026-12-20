@@ -4,12 +4,11 @@ public final class EmptyPiece extends Piece {
     public static final EmptyPiece EMPTY_PIECE= new EmptyPiece();
 
     public EmptyPiece() {
-        super(PieceTypes.EMPTY, true);
+        super(PieceTypes.EMPTY, PieceTypes.EMPTY, true, PieceMoves.EMPTY_GET_MOVES, PieceMoves.EMPTY_IS_VALID);
     }
 
-    @Override
-    boolean isValidMove(int from, int to) {
-        return false;
+    public EmptyPiece(PieceMoves.MoveValidator isValidMove, PieceMoves.MoveGenerator getMoves, PieceTypes displayType) {
+        super(PieceTypes.EMPTY, displayType, true, getMoves, isValidMove);
     }
 
     @Override

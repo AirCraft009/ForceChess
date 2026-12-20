@@ -1,8 +1,5 @@
 package org.mxnik.forcechess.ChessLogic.Pieces;
 
-import org.mxnik.forcechess.ChessLogic.Moves.MoveList;
-
-import static org.mxnik.forcechess.ChessLogic.Board.BoardHelper.*;
 import static org.mxnik.forcechess.ChessLogic.Moves.MoveOffsets.*;
 
 public class King extends Piece {
@@ -31,37 +28,15 @@ public class King extends Piece {
     }
 
     public King(boolean color, boolean hasMoved) {
-        super(PieceTypes.KING, color, hasMoved);
+        super(PieceTypes.KING, PieceTypes.KING, color, hasMoved, PieceMoves.KING_GET_MOVES, PieceMoves.KING_IS_VALID);
     }
 
-    public boolean isValidMove(int from, int to){
-        if(!isInside(to)) return false;
-
-        int r = rowDiff(from, to);
-        int c = colDiff(from, to);
-
-        return r <= 1 && c <= 2 && (r + c) != 0;
+    public King(boolean color, boolean hasMoved, PieceMoves.MoveValidator isValidMove, PieceMoves.MoveGenerator getMoves, PieceTypes displayType) {
+        super(PieceTypes.KING, displayType, color, hasMoved, getMoves, isValidMove);
     }
 
     @Override
     int[] getMoveSet() {
         return moveSet;
-    }
-
-    @Override
-    public void getMoves(int pos, MoveList moveList){
-        moveList.startPiece();
-        int[] mSet = this.getMoveSet();
-
-        for (int moveOffset : mSet) {
-            int target = pos + moveOffset * ((color)? 1 : -1);
-            if (!isValidMove(pos, target)) {
-                continue;
-            }
-
-            moveList.startDirection();
-            moveList.addMove(
-                    target);
-        }
     }
 }

@@ -62,6 +62,10 @@ public class ChessController implements EventHandler<Event>, Callback, Player {
         currPieceMoves = new int[0];
     }
 
+    public boolean isShuffleMode() {
+        return board.isShuffleMode();
+    }
+
     /**
      * sets the players that will take turns
      */
@@ -164,6 +168,17 @@ public class ChessController implements EventHandler<Event>, Callback, Player {
             handleActiveChessClick(sourceButton);
         }else if (source == chessView.saveB){
             FenProperties.addFenStr("current", FenWriter.WriteFen(board));
+        }else if (source == chessView.shuffleB){
+            boolean enabled = !board.isShuffleMode();
+            board.setShuffleMode(enabled);
+            chessView.shuffleB.setText(enabled ? "Shuffle: ON" : "Shuffle: OFF");
+            try {
+                currentMoveState = getMovesFromPosition(board);
+                chessView.clearHighlights();
+                resetToDefault();
+            } catch (CloneNotSupportedException e) {
+                throw new RuntimeException(e);
+            }
         }else if (source == chessView.quitB){
             cleanUp();
             new MenuScene(stage);

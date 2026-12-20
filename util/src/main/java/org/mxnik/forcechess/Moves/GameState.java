@@ -6,7 +6,8 @@ public enum GameState {
     CheckMate,
     FiftyMove,
     Material,
-    Resignation;
+    Resignation,
+    KingCaptured;
 
     public final String reason;
 
